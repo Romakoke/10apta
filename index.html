@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сурет слайд-шоу галереясы</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .slider-container {
+      position: relative;
+      max-width: 800px;
+      width: 90%;
+      height: 500px;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      margin-top: -22px;
+      padding: 16px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      user-select: none;
+      background-color: rgba(0,0,0,0.3);
+      border-radius: 3px;
+      transition: background-color 0.3s;
+    }
+    .next {
+      right: 10px;
+    }
+    .prev {
+      left: 10px;
+    }
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.6);
+    }
+    .fade {
+      animation-name: fade;
+      animation-duration: 1s;
+    }
+    @keyframes fade {
+      from { opacity: .4; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slider-container">
+    <div class="slide fade">
+      <img src="https://picsum.photos/800/500?random=1" alt="Сурет 1">
+    </div>
+    <div class="slide fade">
+      <img src="https://picsum.photos/800/500?random=2" alt="Сурет 2">
+    </div>
+    <div class="slide fade">
+      <img src="https://picsum.photos/800/500?random=3" alt="Сурет 3">
+    </div>
+
+    <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+    <a class="next" onclick="changeSlide(1)">&#10095;</a>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+    let timer;
+
+    function showSlides(index) {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slides[index].style.display = "block";
+      timer = setTimeout(autoSlide, 4000); // 4 секунд сайын ауысады
+    }
+
+    function changeSlide(n) {
+      clearTimeout(timer);
+      slideIndex += n;
+      if (slideIndex >= slides.length) slideIndex = 0;
+      if (slideIndex < 0) slideIndex = slides.length - 1;
+      showSlides(slideIndex);
+    }
+
+    function autoSlide() {
+      slideIndex++;
+      if (slideIndex >= slides.length) slideIndex = 0;
+      showSlides(slideIndex);
+    }
+
+    // Бастапқы көрсетілім
+    showSlides(slideIndex);
+  </script>
+
+</body>
+</html>
